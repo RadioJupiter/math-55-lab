@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Review: Unit 6 | Math 55 Lab</title>
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+<script defer src="../assets/katex/katex.min.js"></script><script defer src="../assets/katex/auto-render.min.js"></script><script defer src="../assets/app.js"></script>
+</head><body class="review">
+<header class="top"><a class="brand" href="../index.html">Math 55 Lab</a>
+<span class="tag">independent course modeled on the Math 55 syllabus</span></header>
+<main>
+<div class="sheet"><div class="noprint crumbs"><a href="../lessons/a6.html">&larr; Back to the lesson</a> &middot; <button class="btn ghost" type="button" onclick="window.print()">Print</button></div>
+<h1 class="sheet-h">Review sheet &middot; Unit 6: Multilinear Algebra and Determinants</h1>
+<h3>Definitions and results</h3><ul class="rv">
+<li><b>Definition (Multilinear and alternating forms).</b> <p>A function $\alpha : V^m \to F$ is <b>$m$-linear</b> if it is linear in each slot when the others are fixed. It is <b>alternating</b> if $\alpha(v_1, \dots, v_m) = 0$ whenever two of the $v_j$ are equal.</p></li>
+<li><b>Lemma (Consequences of alternating).</b> <p>If $\alpha$ is alternating and multilinear, then swapping two arguments multiplies the value by $-1$, and $\alpha(v_1, \dots, v_m) = 0$ whenever $v_1, \dots, v_m$ is linearly dependent.</p></li>
+<li><b>Definition (Sign of a permutation).</b> <p>For $\sigma \in S_n$, an <b>inversion</b> is a pair $i \lt j$ with $\sigma(i) \gt \sigma(j)$. The <b>sign</b> is $\operatorname{sgn}\sigma = (-1)^{\#\text{inversions}}$. Facts: $\operatorname{sgn}$ is a homomorphism $S_n \to \{\pm 1\}$, every transposition has sign $-1$, and a $k$-cycle has sign $(-1)^{k-1}$. Every permutation is a product of transpositions, and the parity of the number used is always the same.</p></li>
+<li><b>Theorem (Alternating n-forms form a line).</b> <p>If $\dim V = n$, the alternating $n$-linear forms on $V$ form a $1$-dimensional space. With a basis $e_1, \dots, e_n$ and $v_k = \sum_j a_{jk} e_j$, every such form satisfies $$\alpha(v_1, \dots, v_n) = \Big(\sum_{\sigma \in S_n} \operatorname{sgn}(\sigma)\, a_{\sigma(1)1} \cdots a_{\sigma(n)n}\Big)\,\alpha(e_1, \dots, e_n).$$</p></li>
+<li><b>Definition (Determinant of an operator).</b> <p>For $T \in \mathcal{L}(V)$, the map $(v_1, \dots, v_n) \mapsto \alpha(Tv_1, \dots, Tv_n)$ is again an alternating $n$-form, so it equals a scalar times $\alpha$. That scalar is $\det T$: $$\alpha(Tv_1, \dots, Tv_n) = (\det T)\,\alpha(v_1, \dots, v_n).$$ Because the space of forms is a line, $\det T$ does not depend on the choice of nonzero $\alpha$ or of any basis. For a matrix, $\det A = \sum_\sigma \operatorname{sgn}(\sigma) a_{\sigma(1)1}\cdots a_{\sigma(n)n}$ (the Leibniz formula).</p></li>
+<li><b>Theorem (Main properties).</b> <p>(1) $\det(ST) = \det S \det T$. (2) $T$ is invertible if and only if $\det T \ne 0$. (3) $\det A^{T} = \det A$. (4) Adding a multiple of one column (or row) to another leaves $\det$ unchanged; swapping two changes the sign; scaling one by $c$ scales $\det$ by $c$. (5) The determinant of a triangular matrix is the product of its diagonal entries.</p></li>
+<li><b>Definition (Characteristic polynomial).</b> <p>$\chi_T(z) = \det(zI - T)$, a monic polynomial of degree $n$. Its roots are exactly the eigenvalues of $T$, since $\lambda$ is an eigenvalue iff $\lambda I - T$ is not invertible iff $\det(\lambda I - T) = 0$. The <b>Cayley-Hamilton theorem</b>: $\chi_T(T) = 0$. (So the minimal polynomial divides $\chi_T$.)</p></li>
+<li><b>Definition (Tensor and exterior products).</b> <p>For $V$ with basis $e_1, \dots, e_m$ and $W$ with basis $f_1, \dots, f_n$, the <b>tensor product</b> $V \otimes W$ is the space with basis $e_i \otimes f_j$, together with the bilinear map $(v, w) \mapsto v \otimes w$. Its defining property: every bilinear map $V \times W \to X$ factors uniquely through a linear map $V \otimes W \to X$. So $\dim(V \otimes W) = mn$. The <b>exterior power</b> $\Lambda^k V$ has basis $e_{i_1} \wedge \cdots \wedge e_{i_k}$ with $i_1 \lt \cdots \lt i_k$, so $\dim \Lambda^k V = \binom{m}{k}$; alternating $k$-forms on $V$ are the linear functionals on $\Lambda^k V$. In particular $\Lambda^m V$ is a line, which is the theorem above in other words.</p></li>
+</ul>
+<h3>Key moves from the worked examples</h3><ul class="rv">
+<li>Alternating implies antisymmetric: expand $\beta(x + y, x + y) = 0$.</li>
+<li>Expand every slot in a basis; only permutations survive, each with its sign.</li>
+<li>Define $\det T$ by $\alpha(Tv_1, \dots, Tv_n) = \det T\,\alpha(v_1, \dots, v_n)$; multiplicativity is then one line.</li>
+<li>Compute by row reduction to triangular form, tracking swaps and scalings.</li>
+<li>$\dim(V \otimes W) = \dim V \cdot \dim W$ and $\dim \Lambda^k V = \binom{n}{k}$.</li>
+</ul><h3>Practice from the lesson</h3><ol class="rv">
+<li>Compute $\det\begin{pmatrix} 1 &amp; 1 &amp; 1 \\ 1 &amp; 2 &amp; 4 \\ 1 &amp; 3 &amp; 9 \end{pmatrix}$.</li>
+<li>Find the sign of $\sigma = (1\,3\,5)(2\,4) \in S_5$.</li>
+<li>What is $\dim \Lambda^2(\mathbb{R}^4)$? List a basis.</li>
+</ol><h3>Self-check</h3><ul class="rv">
+<li>If $\alpha$ is alternating and multilinear, swapping two arguments</li>
+<li>$\det\begin{pmatrix} 2 &amp; 1 &amp; 3 \\ 0 &amp; -1 &amp; 4 \\ 1 &amp; 2 &amp; 0 \end{pmatrix} = $</li>
+<li>The sign of $(1\,3\,5)(2\,4)$ is</li>
+<li>$T$ is invertible if and only if</li>
+<li>$\dim \Lambda^2(\mathbb{R}^4)$ is</li>
+<li>Adding $3$ times row $1$ to row $2$ changes the determinant by</li>
+<li>The roots of the characteristic polynomial $\det(zI - T)$ are</li>
+</ul></div>
+</main>
+<footer class="foot"><p>An independent, self-paced course modeled on the published Math 55 syllabus. Not affiliated with, endorsed by, or produced by Harvard University.</p></footer>
+</body></html>
