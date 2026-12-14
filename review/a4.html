@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Review: Unit 4 | Math 55 Lab</title>
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+<script defer src="../assets/katex/katex.min.js"></script><script defer src="../assets/katex/auto-render.min.js"></script><script defer src="../assets/app.js"></script>
+</head><body class="review">
+<header class="top"><a class="brand" href="../index.html">Math 55 Lab</a>
+<span class="tag">independent course modeled on the Math 55 syllabus</span></header>
+<main>
+<div class="sheet"><div class="noprint crumbs"><a href="../lessons/a4.html">&larr; Back to the lesson</a> &middot; <button class="btn ghost" type="button" onclick="window.print()">Print</button></div>
+<h1 class="sheet-h">Review sheet &middot; Unit 4: Eigenvalues and Spectral Theory</h1>
+<h3>Definitions and results</h3><ul class="rv">
+<li><b>Definition (Invariant subspaces and eigenvalues).</b> <p>Let $T \in \mathcal{L}(V)$. A subspace $U$ is <b>invariant</b> under $T$ if $Tu \in U$ for all $u \in U$. A scalar $\lambda \in F$ is an <b>eigenvalue</b> of $T$ if $Tv = \lambda v$ for some $v \ne 0$; such $v$ is an <b>eigenvector</b>. Equivalently, $T - \lambda I$ is not injective (and, in finite dimensions, not invertible). The <b>eigenspace</b> is $E(\lambda, T) = \operatorname{null}(T - \lambda I)$.</p></li>
+<li><b>Theorem (Distinct eigenvalues give independent eigenvectors).</b> <p>If $\lambda_1, \dots, \lambda_m$ are distinct eigenvalues of $T$ with eigenvectors $v_1, \dots, v_m$, then $v_1, \dots, v_m$ is linearly independent. Hence $T$ has at most $\dim V$ distinct eigenvalues.</p></li>
+<li><b>Definition (Polynomials of an operator).</b> <p>For $p(z) = a_0 + a_1 z + \cdots + a_m z^m$, put $p(T) = a_0 I + a_1 T + \cdots + a_m T^m$. Then $(pq)(T) = p(T)q(T)$, and any two polynomials in $T$ commute.</p></li>
+<li><b>Theorem (Eigenvalues exist over C).</b> <p>Every operator on a nonzero finite-dimensional complex vector space has an eigenvalue.</p></li>
+<li><b>Theorem (Upper-triangular form).</b> <p>If $V$ is a finite-dimensional complex vector space and $T \in \mathcal{L}(V)$, there is a basis of $V$ in which the matrix of $T$ is upper triangular. In such a basis, $T$ is invertible if and only if every diagonal entry is nonzero, and the eigenvalues of $T$ are exactly the diagonal entries.</p></li>
+<li><b>Definition (Diagonalizable).</b> <p>$T$ is <b>diagonalizable</b> if $V$ has a basis of eigenvectors of $T$, so that the matrix is diagonal in that basis.</p></li>
+<li><b>Theorem (Test for diagonalizability).</b> <p>Let $\lambda_1, \dots, \lambda_m$ be the distinct eigenvalues of $T$. Then $T$ is diagonalizable if and only if $\dim E(\lambda_1, T) + \cdots + \dim E(\lambda_m, T) = \dim V$. In particular, if $T$ has $\dim V$ distinct eigenvalues, it is diagonalizable.</p></li>
+<li><b>Definition (Minimal polynomial).</b> <p>For $T$ on a finite-dimensional $V$, the <b>minimal polynomial</b> is the monic polynomial $p$ of least degree with $p(T) = 0$. Its zeros are exactly the eigenvalues of $T$, and $T$ is diagonalizable if and only if the minimal polynomial is a product of distinct linear factors $(z - \lambda_1)\cdots(z - \lambda_m)$.</p></li>
+</ul>
+<h3>Key moves from the worked examples</h3><ul class="rv">
+<li>Independence of eigenvectors: take the first vector in the span of earlier ones, apply $T$, subtract $\lambda_k$ times the relation.</li>
+<li>Existence over $\mathbb{C}$: $v, Tv, \dots, T^n v$ are dependent; factor the polynomial; some factor $T - \lambda I$ is not injective.</li>
+<li>Upper-triangular form: $U = \operatorname{range}(T - \lambda I)$ is a smaller invariant subspace; induct and extend.</li>
+<li>Diagonalize: solve $\det(A - \lambda I) = 0$, find each null space, put eigenvectors as columns of $P$.</li>
+<li>Rotation by $90^\circ$ shows real operators need not have eigenvalues.</li>
+</ul><h3>Practice from the lesson</h3><ol class="rv">
+<li>Find the eigenvalues and eigenvectors of $B = \begin{pmatrix} 4 &amp; 1 \\ 2 &amp; 3 \end{pmatrix}$.</li>
+<li>Suppose $T^k = 0$ for some $k \ge 1$ (a <b>nilpotent</b> operator). Prove that $0$ is the only possible eigenvalue of $T$.</li>
+<li>Is $J = \begin{pmatrix} 1 &amp; 1 \\ 0 &amp; 1 \end{pmatrix}$ diagonalizable?</li>
+</ol><h3>Self-check</h3><ul class="rv">
+<li>Eigenvectors for distinct eigenvalues are always</li>
+<li>Why does every operator on a nonzero finite-dimensional complex space have an eigenvalue?</li>
+<li>The operator $T(x, y) = (-y, x)$ on $\mathbb{R}^2$ has</li>
+<li>The eigenvalues of $\begin{pmatrix} 1 &amp; 4 \\ 1 &amp; 1 \end{pmatrix}$ are</li>
+<li>For an upper-triangular matrix of $T$, the eigenvalues of $T$ are</li>
+<li>Which matrix is NOT diagonalizable?</li>
+<li>If $T^k = 0$, then</li>
+</ul></div>
+</main>
+<footer class="foot"><p>An independent, self-paced course modeled on the published Math 55 syllabus. Not affiliated with, endorsed by, or produced by Harvard University.</p></footer>
+</body></html>
