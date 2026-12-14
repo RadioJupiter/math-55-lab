@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Review: Unit 12 | Math 55 Lab</title>
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+<script defer src="../assets/katex/katex.min.js"></script><script defer src="../assets/katex/auto-render.min.js"></script><script defer src="../assets/app.js"></script>
+</head><body class="review">
+<header class="top"><a class="brand" href="../index.html">Math 55 Lab</a>
+<span class="tag">independent course modeled on the Math 55 syllabus</span></header>
+<main>
+<div class="sheet"><div class="noprint crumbs"><a href="../lessons/b5.html">&larr; Back to the lesson</a> &middot; <button class="btn ghost" type="button" onclick="window.print()">Print</button></div>
+<h1 class="sheet-h">Review sheet &middot; Unit 12: Uniform Convergence</h1>
+<h3>Definitions and results</h3><ul class="rv">
+<li><b>Definition (Pointwise and uniform convergence).</b> <p>Functions $f_n : E \to \mathbb{R}$ converge <b>pointwise</b> to $f$ if $f_n(x) \to f(x)$ for each $x$. They converge <b>uniformly</b> if for every $\varepsilon \gt 0$ there is $N$ such that $|f_n(x) - f(x)| \lt \varepsilon$ for all $n \ge N$ <i>and all</i> $x \in E$. Equivalently, $\sup_{x \in E}|f_n(x) - f(x)| \to 0$.</p></li>
+<li><b>Theorem (Uniform limits of continuous functions are continuous).</b> <p>If $f_n \to f$ uniformly on a metric space $E$ and each $f_n$ is continuous at $p$, then $f$ is continuous at $p$.</p></li>
+<li><b>Theorem (Cauchy criterion and the M-test).</b> <p>$(f_n)$ converges uniformly on $E$ if and only if for every $\varepsilon$ there is $N$ with $|f_m(x) - f_n(x)| \lt \varepsilon$ for all $m, n \ge N$ and all $x$. <b>Weierstrass M-test:</b> if $|u_n(x)| \le M_n$ on $E$ and $\sum M_n \lt \infty$, then $\sum u_n$ converges uniformly (and absolutely) on $E$.</p></li>
+<li><b>Theorem (Completeness of C(X)).</b> <p>For a compact metric space $X$, the space $C(X)$ of continuous real functions with $d(f, g) = \sup_X|f - g|$ is a complete metric space. (A Cauchy sequence converges uniformly by the criterion, and the limit is continuous by the theorem above.)</p></li>
+<li><b>Theorem (Integrals and derivatives).</b> <p>(1) If $f_n \to f$ uniformly on $[a, b]$ and each $f_n$ is integrable, then $f$ is integrable and $\int_a^b f_n \to \int_a^b f$. (2) If each $f_n$ is differentiable on $[a, b]$, $(f_n(x_0))$ converges for some $x_0$, and $(f_n')$ converges uniformly, then $f_n$ converges uniformly to some $f$ and $f' = \lim f_n'$.</p></li>
+<li><b>Definition (Power series).</b> <p>A <b>power series</b> is $\sum c_n x^n$. Its <b>radius of convergence</b> is $R = 1/\limsup|c_n|^{1/n}$ (with $1/0 = \infty$, $1/\infty = 0$). By the root test it converges absolutely for $|x| \lt R$ and diverges for $|x| \gt R$. For any $r \lt R$, the M-test with $M_n = |c_n|r^n$ shows the convergence is uniform on $[-r, r]$. The differentiated series $\sum nc_nx^{n-1}$ has the same radius (since $n^{1/n} \to 1$), so by (2), $f(x) = \sum c_n x^n$ is differentiable on $(-R, R)$ with $f'(x) = \sum nc_nx^{n-1}$, and is therefore infinitely differentiable.</p></li>
+</ul>
+<h3>Key moves from the worked examples</h3><ul class="rv">
+<li>To show non-uniform convergence, find points $x_n$ with $|f_n(x_n) - f(x_n)|$ bounded away from $0$ (e.g. $x = 2^{-1/n}$ for $x^n$).</li>
+<li>The $\varepsilon/3$ argument: compare $f$ to $f_n$, use continuity of $f_n$, compare back.</li>
+<li>M-test: dominate each term by a constant $M_n$ with $\sum M_n \lt \infty$.</li>
+<li>Integrals pass to uniform limits: $\big|\int (f_n - f)\big| \le (b - a)\sup|f_n - f|$.</li>
+<li>Radius of convergence: $R = 1/\limsup|c_n|^{1/n}$; uniform on every $[-r, r]$ with $r \lt R$.</li>
+</ul><h3>Practice from the lesson</h3><ol class="rv">
+<li>Let $f_n(x) = x/n$. Does $f_n \to 0$ uniformly on $\mathbb{R}$? On $[0, 1]$?</li>
+<li>Show that $\sum_{n \ge 1}\frac{\sin(nx)}{n^2}$ defines a continuous function on $\mathbb{R}$.</li>
+<li>Find the radius of convergence of $\sum x^n/n$ and of $\sum n!\,x^n$.</li>
+</ol><h3>Self-check</h3><ul class="rv">
+<li>$f_n(x) = x^n$ on $[0,1]$ converges</li>
+<li>Uniform convergence means</li>
+<li>Which proves that $\sum \sin(nx)/n^2$ is continuous?</li>
+<li>The radius of convergence of $\sum x^n/n$ is</li>
+<li>Integrals commute with limits when</li>
+<li>The proof that uniform limits of continuous functions are continuous splits $|f(x) - f(p)|$ into</li>
+<li>$\sum n!\,x^n$ converges</li>
+</ul></div>
+</main>
+<footer class="foot"><p>An independent, self-paced course modeled on the published Math 55 syllabus. Not affiliated with, endorsed by, or produced by Harvard University.</p></footer>
+</body></html>
