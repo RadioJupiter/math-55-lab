@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Review: Unit 7 | Math 55 Lab</title>
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+<script defer src="../assets/katex/katex.min.js"></script><script defer src="../assets/katex/auto-render.min.js"></script><script defer src="../assets/app.js"></script>
+</head><body class="review">
+<header class="top"><a class="brand" href="../index.html">Math 55 Lab</a>
+<span class="tag">independent course modeled on the Math 55 syllabus</span></header>
+<main>
+<div class="sheet"><div class="noprint crumbs"><a href="../lessons/a7.html">&larr; Back to the lesson</a> &middot; <button class="btn ghost" type="button" onclick="window.print()">Print</button></div>
+<h1 class="sheet-h">Review sheet &middot; Unit 7: Group Actions and an Introduction to Representations</h1>
+<h3>Definitions and results</h3><ul class="rv">
+<li><b>Definition (Group action).</b> <p>An <b>action</b> of a group $G$ on a set $X$ is a map $G \times X \to X$, $(g, x) \mapsto g \cdot x$, with $e \cdot x = x$ and $g \cdot (h \cdot x) = (gh)\cdot x$. Equivalently, a homomorphism $G \to \operatorname{Sym}(X)$. The <b>orbit</b> of $x$ is $Gx = \{g \cdot x : g \in G\}$; the <b>stabilizer</b> is $G_x = \{g : g \cdot x = x\}$, a subgroup. Orbits partition $X$ (they are the classes of $x \sim y \iff y \in Gx$).</p>
+<p>Examples: $G$ acting on itself by left multiplication; by conjugation $g \cdot x = gxg^{-1}$ (orbits are <b>conjugacy classes</b>, stabilizers are <b>centralizers</b> $C(x)$); on the left cosets $G/H$ by $g \cdot aH = gaH$.</p></li>
+<li><b>Theorem (Orbit-stabilizer).</b> <p>For finite $G$, $|Gx| = [G : G_x]$, so $|G| = |Gx|\cdot|G_x|$.</p></li>
+<li><b>Theorem (Class equation).</b> <p>For finite $G$, $|G| = |Z(G)| + \sum [G : C(x_i)]$, where the sum runs over representatives $x_i$ of the conjugacy classes with more than one element. Consequently, a nontrivial $p$-group ($|G| = p^k$, $k \ge 1$) has a nontrivial center.</p></li>
+<li><b>Theorem (Burnside's counting lemma).</b> <p>If finite $G$ acts on finite $X$, the number of orbits is $\displaystyle \frac{1}{|G|}\sum_{g \in G}|X^g|$, where $X^g = \{x : g \cdot x = x\}$.</p></li>
+<li><b>Definition (Representation).</b> <p>A <b>representation</b> of $G$ on a complex vector space $V$ is a homomorphism $\rho : G \to GL(V)$. A subspace $W$ is a <b>subrepresentation</b> if $\rho(g)W \subseteq W$ for all $g$. $V$ is <b>irreducible</b> if $V \ne 0$ and its only subrepresentations are $0$ and $V$. A <b>$G$-map</b> $\varphi : V \to V'$ is linear with $\varphi\rho(g) = \rho'(g)\varphi$.</p></li>
+<li><b>Theorem (Maschke).</b> <p>Every finite-dimensional complex representation of a finite group is a direct sum of irreducible representations.</p></li>
+<li><b>Lemma (Schur).</b> <p>Let $V, V'$ be irreducible complex representations and $\varphi : V \to V'$ a $G$-map. Then $\varphi$ is $0$ or an isomorphism. If $V = V'$ (finite-dimensional), then $\varphi = \lambda I$ for some $\lambda \in \mathbb{C}$.</p></li>
+<li><b>Definition (Characters).</b> <p>The <b>character</b> of $\rho$ is $\chi(g) = \operatorname{tr}\rho(g)$. It is constant on conjugacy classes, and $\chi(e) = \dim V$. Facts (proved with Schur's lemma): the characters of the irreducible representations are orthonormal for $\langle \chi, \psi \rangle = \frac{1}{|G|}\sum_g \chi(g)\overline{\psi(g)}$; there are as many irreducibles as conjugacy classes; and $\sum (\dim V_i)^2 = |G|$.</p>
+<p>Example: every irreducible representation of an abelian group is $1$-dimensional (problem set). For $\mathbb{Z}/n$ they are $\chi_k(m) = e^{2\pi i km/n}$, $k = 0, \dots, n-1$. For $S_3$: the trivial one, the sign, and a $2$-dimensional one (the symmetries of a triangle acting on the plane); $1 + 1 + 4 = 6$.</p></li>
+</ul>
+<h3>Key moves from the worked examples</h3><ul class="rv">
+<li>Orbit-stabilizer: $gG_x \mapsto g \cdot x$ is a bijection from cosets to the orbit.</li>
+<li>Class equation: count conjugacy classes; for $p$-groups every non-central class has size divisible by $p$.</li>
+<li>Burnside: count fixed pairs $(g, x)$ two ways; average the number of fixed points.</li>
+<li>Maschke: average an inner product to make $G$ act unitarily; orthogonal complements are then invariant.</li>
+<li>Schur: kernels and images of $G$-maps are subrepresentations; over $\mathbb{C}$ use an eigenvalue.</li>
+</ul><h3>Practice from the lesson</h3><ol class="rv">
+<li>The rotation group of a cube has order $24$ and acts transitively on the $6$ faces. What is the order of the stabilizer of a face? Describe it.</li>
+<li>How many necklaces of $3$ beads in $3$ colors are there up to rotation?</li>
+<li>Use $\sum(\dim V_i)^2 = |G|$ to find the dimensions of the irreducible representations of $S_3$, given that there are $3$ conjugacy classes and the trivial and sign representations are $1$-dimensional.</li>
+</ol><h3>Self-check</h3><ul class="rv">
+<li>If $|G| = 24$ and an orbit has $6$ elements, its stabilizers have order</li>
+<li>Under conjugation, the orbits are the</li>
+<li>Burnside's lemma says the number of orbits equals</li>
+<li>The number of $2$-colored $4$-bead necklaces up to rotation is</li>
+<li>A nontrivial group of order $p^k$ always has</li>
+<li>Schur's lemma: a $G$-map from an irreducible complex representation to itself is</li>
+<li>The key step in Maschke's theorem is</li>
+</ul></div>
+</main>
+<footer class="foot"><p>An independent, self-paced course modeled on the published Math 55 syllabus. Not affiliated with, endorsed by, or produced by Harvard University.</p></footer>
+</body></html>
