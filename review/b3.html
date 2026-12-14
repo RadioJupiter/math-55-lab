@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Review: Unit 10 | Math 55 Lab</title>
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+<script defer src="../assets/katex/katex.min.js"></script><script defer src="../assets/katex/auto-render.min.js"></script><script defer src="../assets/app.js"></script>
+</head><body class="review">
+<header class="top"><a class="brand" href="../index.html">Math 55 Lab</a>
+<span class="tag">independent course modeled on the Math 55 syllabus</span></header>
+<main>
+<div class="sheet"><div class="noprint crumbs"><a href="../lessons/b3.html">&larr; Back to the lesson</a> &middot; <button class="btn ghost" type="button" onclick="window.print()">Print</button></div>
+<h1 class="sheet-h">Review sheet &middot; Unit 10: Sequences and Series</h1>
+<h3>Definitions and results</h3><ul class="rv">
+<li><b>Theorem (Monotone convergence).</b> <p>A bounded monotone sequence of reals converges. If $(a_n)$ is increasing and bounded above, $a_n \to \sup_n a_n$.</p></li>
+<li><b>Definition (Limsup and liminf).</b> <p>For a bounded sequence, $\limsup a_n = \lim_{n \to \infty} \sup_{k \ge n} a_k$ and $\liminf a_n = \lim_{n\to\infty} \inf_{k \ge n} a_k$ (these limits exist by monotone convergence). They are the largest and smallest limits of subsequences, and $a_n$ converges if and only if $\limsup a_n = \liminf a_n$.</p></li>
+<li><b>Theorem (Bolzano-Weierstrass).</b> <p>Every bounded sequence in $\mathbb{R}^k$ has a convergent subsequence. (For $k = 1$: every sequence has a monotone subsequence, so apply monotone convergence; in general, $[-M,M]^k$ is compact.)</p></li>
+<li><b>Theorem (Cauchy criterion).</b> <p>A real sequence converges if and only if it is Cauchy. (Cauchy sequences are bounded, so they have a convergent subsequence, so they converge; see Unit 8.)</p></li>
+<li><b>Definition (Series).</b> <p>$\sum a_n$ <b>converges</b> to $s$ if the partial sums $s_n = a_1 + \cdots + a_n$ converge to $s$. By the Cauchy criterion, $\sum a_n$ converges iff for every $\varepsilon$ there is $N$ with $|a_{m+1} + \cdots + a_n| \lt \varepsilon$ for $n \gt m \ge N$. In particular, a convergent series has $a_n \to 0$ (the converse is false: $\sum 1/n$ diverges). The <b>geometric series</b> $\sum_{n \ge 0} x^n$ equals $1/(1 - x)$ for $|x| \lt 1$ and diverges for $|x| \ge 1$.</p></li>
+<li><b>Theorem (Comparison).</b> <p>If $|a_n| \le c_n$ for all large $n$ and $\sum c_n$ converges, then $\sum a_n$ converges. If $a_n \ge d_n \ge 0$ and $\sum d_n$ diverges, then $\sum a_n$ diverges.</p></li>
+<li><b>Theorem (Cauchy condensation).</b> <p>If $a_1 \ge a_2 \ge \cdots \ge 0$, then $\sum a_n$ converges if and only if $\sum_k 2^k a_{2^k}$ converges.</p></li>
+<li><b>Theorem (Root and ratio tests).</b> <p>Let $\alpha = \limsup |a_n|^{1/n}$. If $\alpha \lt 1$, $\sum a_n$ converges absolutely; if $\alpha \gt 1$ it diverges; $\alpha = 1$ gives no information. Ratio test: if $\limsup |a_{n+1}/a_n| \lt 1$ the series converges absolutely; if $|a_{n+1}/a_n| \ge 1$ for all large $n$ it diverges.</p></li>
+<li><b>Definition (Absolute and conditional convergence).</b> <p>$\sum a_n$ converges <b>absolutely</b> if $\sum |a_n|$ converges; absolute convergence implies convergence (Cauchy criterion plus the triangle inequality). A convergent series that is not absolutely convergent converges <b>conditionally</b>. <b>Alternating series test:</b> if $b_n$ decreases to $0$, then $\sum (-1)^n b_n$ converges. Riemann's theorem: a conditionally convergent series can be rearranged to sum to any real number, while every rearrangement of an absolutely convergent series has the same sum.</p></li>
+</ul>
+<h3>Key moves from the worked examples</h3><ul class="rv">
+<li>Monotone convergence: the limit is the supremum; pick $a_N \gt s - \varepsilon$.</li>
+<li>Condensation: blocks $[2^k, 2^{k+1})$ have $2^k$ terms trapped between $a_{2^{k+1}}$ and $a_{2^k}$.</li>
+<li>$p$-series: condensation turns $\sum n^{-p}$ into the geometric series with ratio $2^{1-p}$.</li>
+<li>Root test: compare with $\sum \beta^n$ for $\alpha \lt \beta \lt 1$.</li>
+<li>Divergence check first: if $a_n \not\to 0$, the series diverges.</li>
+</ul><h3>Practice from the lesson</h3><ol class="rv">
+<li>Does $\sum_{n \ge 1} n/2^n$ converge?</li>
+<li>Find $\limsup$ and $\liminf$ of $a_n = (-1)^n(1 + \tfrac1n)$.</li>
+<li>Show that $\sum (-1)^n/\sqrt n$ converges, but not absolutely.</li>
+</ol><h3>Self-check</h3><ul class="rv">
+<li>$\sum 1/n^p$ converges exactly when</li>
+<li>Cauchy condensation compares $\sum a_n$ (decreasing, nonnegative) with</li>
+<li>If $a_n \to 0$, then $\sum a_n$</li>
+<li>$\limsup$ of $(-1)^n(1 + 1/n)$ is</li>
+<li>$\sum (-1)^n/\sqrt n$</li>
+<li>The root test with $\limsup|a_n|^{1/n} = 1$</li>
+<li>A bounded increasing sequence converges to</li>
+</ul></div>
+</main>
+<footer class="foot"><p>An independent, self-paced course modeled on the published Math 55 syllabus. Not affiliated with, endorsed by, or produced by Harvard University.</p></footer>
+</body></html>
