@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Review: Unit 5 | Math 55 Lab</title>
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+<script defer src="../assets/katex/katex.min.js"></script><script defer src="../assets/katex/auto-render.min.js"></script><script defer src="../assets/app.js"></script>
+</head><body class="review">
+<header class="top"><a class="brand" href="../index.html">Math 55 Lab</a>
+<span class="tag">independent course modeled on the Math 55 syllabus</span></header>
+<main>
+<div class="sheet"><div class="noprint crumbs"><a href="../lessons/a5.html">&larr; Back to the lesson</a> &middot; <button class="btn ghost" type="button" onclick="window.print()">Print</button></div>
+<h1 class="sheet-h">Review sheet &middot; Unit 5: Inner Product Spaces</h1>
+<h3>Definitions and results</h3><ul class="rv">
+<li><b>Definition (Inner product).</b> <p>Let $F$ be $\mathbb{R}$ or $\mathbb{C}$. An <b>inner product</b> on $V$ assigns to $u, v$ a scalar $\langle u, v \rangle$ that is linear in the first slot, satisfies $\langle u, v \rangle = \overline{\langle v, u \rangle}$, and is positive definite: $\langle v, v \rangle \gt 0$ for $v \ne 0$. The <b>norm</b> is $\|v\| = \sqrt{\langle v, v \rangle}$. Vectors are <b>orthogonal</b> if $\langle u, v \rangle = 0$. Example: the dot product $\langle x, y \rangle = \sum x_j \overline{y_j}$ on $F^n$; or $\langle f, g \rangle = \int_0^1 f\bar g$ on continuous functions.</p></li>
+<li><b>Theorem (Pythagoras).</b> <p>If $u \perp v$ then $\|u + v\|^2 = \|u\|^2 + \|v\|^2$. (Expand: the cross terms are $\langle u, v \rangle + \langle v, u \rangle = 0$.)</p></li>
+<li><b>Theorem (Cauchy-Schwarz).</b> <p>$|\langle u, v \rangle| \le \|u\|\,\|v\|$, with equality if and only if one of $u, v$ is a scalar multiple of the other.</p></li>
+<li><b>Definition (Orthonormal lists).</b> <p>A list $e_1, \dots, e_m$ is <b>orthonormal</b> if $\langle e_j, e_k \rangle$ is $1$ when $j = k$ and $0$ otherwise. Orthonormal lists are independent, and if $e_1, \dots, e_n$ is an orthonormal basis then every $v$ satisfies $$v = \sum_k \langle v, e_k \rangle e_k, \qquad \|v\|^2 = \sum_k |\langle v, e_k \rangle|^2.$$</p></li>
+<li><b>Theorem (Gram-Schmidt).</b> <p>If $v_1, \dots, v_m$ is independent, define $e_1 = v_1/\|v_1\|$ and, for $j \ge 2$, $$e_j = \frac{v_j - \sum_{k \lt j}\langle v_j, e_k \rangle e_k}{\big\|v_j - \sum_{k \lt j}\langle v_j, e_k \rangle e_k\big\|}.$$ Then $e_1, \dots, e_m$ is orthonormal and $\operatorname{span}(e_1, \dots, e_j) = \operatorname{span}(v_1, \dots, v_j)$ for each $j$. Hence every finite-dimensional inner product space has an orthonormal basis.</p></li>
+<li><b>Definition (Orthogonal complement and projection).</b> <p>For a subspace $U$, $U^\perp = \{v : \langle v, u \rangle = 0 \text{ for all } u \in U\}$. If $U$ is finite-dimensional then $V = U \oplus U^\perp$: with an orthonormal basis $e_1, \dots, e_m$ of $U$, write $v = \underbrace{\textstyle\sum \langle v, e_k \rangle e_k}_{P_U v} + (v - P_U v)$. The <b>orthogonal projection</b> $P_U v$ is the unique closest point of $U$ to $v$: $\|v - P_U v\| \le \|v - u\|$ for all $u \in U$.</p></li>
+<li><b>Definition (Adjoint).</b> <p>For $T \in \mathcal{L}(V, W)$ between finite-dimensional inner product spaces, the <b>adjoint</b> $T^* \in \mathcal{L}(W, V)$ is defined by $\langle Tv, w \rangle = \langle v, T^* w \rangle$. In orthonormal bases, the matrix of $T^*$ is the conjugate transpose of the matrix of $T$. $T$ is <b>self-adjoint</b> if $T = T^*$ and <b>normal</b> if $TT^* = T^*T$.</p></li>
+<li><b>Lemma (Self-adjoint operators).</b> <p>If $T = T^*$, then every eigenvalue of $T$ is real, and eigenvectors for distinct eigenvalues are orthogonal. If $U$ is invariant under $T$, so is $U^\perp$.</p></li>
+<li><b>Theorem (Spectral theorem).</b> <p>Let $V$ be a finite-dimensional inner product space and $T \in \mathcal{L}(V)$. <b>Real case:</b> $V$ has an orthonormal basis of eigenvectors of $T$ if and only if $T$ is self-adjoint. <b>Complex case:</b> $V$ has an orthonormal basis of eigenvectors of $T$ if and only if $T$ is normal.</p></li>
+</ul>
+<h3>Key moves from the worked examples</h3><ul class="rv">
+<li>Cauchy-Schwarz: split $u$ into its component along $v$ plus an orthogonal part, then use Pythagoras.</li>
+<li>Gram-Schmidt: subtract the projections onto the earlier $e_k$, then normalize.</li>
+<li>Projection onto $U$: $P_U v = \sum \langle v, e_k \rangle e_k$ for an orthonormal basis of $U$.</li>
+<li>Self-adjoint: $\lambda\|v\|^2 = \langle Tv, v \rangle = \langle v, Tv \rangle$ shows eigenvalues are real.</li>
+<li>Spectral theorem: one eigenvector, then pass to the invariant complement $U^\perp$ and induct.</li>
+</ul><h3>Practice from the lesson</h3><ol class="rv">
+<li>Apply Gram-Schmidt to $v_1 = (1, 1, 0)$, $v_2 = (1, 0, 1)$ in $\mathbb{R}^3$.</li>
+<li>Find the point on the line $U = \operatorname{span}((1, 2))$ in $\mathbb{R}^2$ closest to $v = (3, 1)$, and the distance.</li>
+<li>Let $T$ be self-adjoint with $\langle Tv, v \rangle = 0$ for all $v$ (on a real or complex space). Show $T = 0$.</li>
+</ol><h3>Self-check</h3><ul class="rv">
+<li>Cauchy-Schwarz states</li>
+<li>Gram-Schmidt applied to $(1,1,0), (1,0,1)$ gives $e_2 = $</li>
+<li>The orthogonal projection of $(3, 1)$ onto the line spanned by $(1, 2)$ is</li>
+<li>The eigenvalues of a self-adjoint operator are</li>
+<li>On a complex inner product space, $V$ has an orthonormal eigenbasis for $T$ exactly when $T$ is</li>
+<li>In an orthonormal basis, the matrix of $T^*$ is</li>
+<li>Why is $U^\perp$ invariant under self-adjoint $T$ when $U$ is?</li>
+</ul></div>
+</main>
+<footer class="foot"><p>An independent, self-paced course modeled on the published Math 55 syllabus. Not affiliated with, endorsed by, or produced by Harvard University.</p></footer>
+</body></html>
