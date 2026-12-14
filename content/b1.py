@@ -43,7 +43,7 @@ yourturn=[
 pset=[
 (r'''Prove that between any two real numbers there is an irrational number.''',
  r'''Apply the density of $\mathbb{Q}$ to $x/\sqrt2$ and $y/\sqrt2$.''',
- r'''<p>Let $x \lt y$. Pick a rational $q$ with $x/\sqrt 2 \lt q \lt y/\sqrt 2$ and $q \ne 0$ (if the only one found is $0$, pick another rational in $(0, y/\sqrt2)$ or $(x/\sqrt2, 0)$). Then $x \lt q\sqrt 2 \lt y$, and $q\sqrt 2$ is irrational since otherwise $\sqrt 2 = (q\sqrt2)/q$ would be rational. $\blacksquare$</p>'''),
+ r'''<p>Let $x \lt y$. Pick a rational $q$ with $x/\sqrt 2 \lt q \lt y/\sqrt 2$ and $q \ne 0$ (the interval contains infinitely many rationals, so a nonzero one exists). Then $x \lt q\sqrt 2 \lt y$, and $q\sqrt 2$ is irrational since otherwise $\sqrt 2 = (q\sqrt2)/q$ would be rational. $\blacksquare$</p>'''),
 (r'''Prove that every nonempty set $E \subseteq \mathbb{R}$ that is bounded below has an infimum, using only the least-upper-bound property.''',
  r'''Consider $L = \{\text{lower bounds of } E\}$, or $-E$.''',
  r'''<p>Let $L$ be the set of lower bounds of $E$; it is nonempty, and every element of $E$ is an upper bound for $L$. So $\alpha = \sup L$ exists. Each $x \in E$ is an upper bound of $L$, so $\alpha \le x$: $\alpha$ is a lower bound, i.e. $\alpha \in L$. If $\gamma \gt \alpha$, then $\gamma \notin L$ since $\alpha = \sup L$. So $\alpha$ is the greatest lower bound. $\blacksquare$</p>'''),

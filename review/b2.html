@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Review: Unit 9 | Math 55 Lab</title>
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+<script defer src="../assets/katex/katex.min.js"></script><script defer src="../assets/katex/auto-render.min.js"></script><script defer src="../assets/app.js"></script>
+</head><body class="review">
+<header class="top"><a class="brand" href="../index.html">Math 55 Lab</a>
+<span class="tag">independent course modeled on the Math 55 syllabus</span></header>
+<main>
+<div class="sheet"><div class="noprint crumbs"><a href="../lessons/b2.html">&larr; Back to the lesson</a> &middot; <button class="btn ghost" type="button" onclick="window.print()">Print</button></div>
+<h1 class="sheet-h">Review sheet &middot; Unit 9: Topology: Compactness and Connectedness</h1>
+<h3>Definitions and results</h3><ul class="rv">
+<li><b>Definition (Topological space and continuity).</b> <p>A <b>topology</b> on $X$ is a collection of subsets called open, containing $\emptyset$ and $X$, and closed under arbitrary unions and finite intersections. Metric spaces are the main examples. A map $f : X \to Y$ is <b>continuous</b> if $f^{-1}(V)$ is open for every open $V \subseteq Y$. For metric spaces this is equivalent to the $\varepsilon$-$\delta$ definition: for every $p$ and $\varepsilon \gt 0$ there is $\delta \gt 0$ with $d(x, p) \lt \delta \Rightarrow d(f(x), f(p)) \lt \varepsilon$.</p></li>
+<li><b>Definition (Compactness).</b> <p>An <b>open cover</b> of $K$ is a collection of open sets whose union contains $K$. $K$ is <b>compact</b> if every open cover has a finite subcover.</p></li>
+<li><b>Theorem (Compact sets in metric spaces).</b> <p>(1) A compact subset of a metric space is closed and bounded. (2) A closed subset of a compact set is compact. (3) In a metric space, $K$ is compact if and only if every sequence in $K$ has a subsequence converging to a point of $K$.</p></li>
+<li><b>Theorem (Heine-Borel).</b> <p>A subset of $\mathbb{R}^k$ is compact if and only if it is closed and bounded.</p></li>
+<li><b>Theorem (Continuous images of compact sets).</b> <p>If $f : X \to Y$ is continuous and $K \subseteq X$ is compact, then $f(K)$ is compact. In particular (<b>extreme value theorem</b>) a continuous real function on a nonempty compact set attains a maximum and a minimum.</p></li>
+<li><b>Definition (Connectedness).</b> <p>$X$ is <b>connected</b> if it is not the union of two disjoint nonempty open sets. Equivalently, the only subsets that are both open and closed are $\emptyset$ and $X$. $X$ is <b>path-connected</b> if any two points are joined by a continuous path $[0, 1] \to X$; path-connected implies connected.</p></li>
+<li><b>Theorem (Connected subsets of the line).</b> <p>A subset $E \subseteq \mathbb{R}$ is connected if and only if it is an interval: whenever $x, y \in E$ and $x \lt z \lt y$, then $z \in E$.</p></li>
+<li><b>Theorem (Continuous images of connected sets; intermediate values).</b> <p>If $f$ is continuous and $X$ is connected, then $f(X)$ is connected. Hence (<b>intermediate value theorem</b>) if $f : [a, b] \to \mathbb{R}$ is continuous and $c$ lies between $f(a)$ and $f(b)$, then $f(x) = c$ for some $x$.</p></li>
+</ul>
+<h3>Key moves from the worked examples</h3><ul class="rv">
+<li>Compact implies bounded: cover by balls $B_n(p)$. Compact implies closed: separate a point $q$ from $K$ with finitely many balls.</li>
+<li>$[a, b]$ compact: let $c$ be the sup of the points $x$ with $[a, x]$ finitely covered; the set containing $c$ pushes past $c$.</li>
+<li>Continuous images: pull an open cover back, take a finite subcover, push forward.</li>
+<li>Interval criterion: a missing point $z$ splits $E$ into the parts left and right of $z$.</li>
+<li>IVT = continuous image of connected is connected + connected subsets of $\mathbb{R}$ are intervals.</li>
+</ul><h3>Practice from the lesson</h3><ol class="rv">
+<li>Show directly from the definition that $(0, 1)$ is not compact.</li>
+<li>Show that $\mathbb{Q}$ (as a subspace of $\mathbb{R}$) is not connected.</li>
+<li>Show that $K = \{0\} \cup \{1/n : n \ge 1\}$ is compact using open covers.</li>
+</ol><h3>Self-check</h3><ul class="rv">
+<li>Which set is compact?</li>
+<li>The cover $\{(1/n, 1)\}$ shows that</li>
+<li>A continuous real function on a nonempty compact set</li>
+<li>The connected subsets of $\mathbb{R}$ are exactly</li>
+<li>In the proof that $[a,b]$ is compact, $c$ is defined as</li>
+<li>The intermediate value theorem follows from</li>
+<li>A closed subset of a compact set is</li>
+</ul></div>
+</main>
+<footer class="foot"><p>An independent, self-paced course modeled on the published Math 55 syllabus. Not affiliated with, endorsed by, or produced by Harvard University.</p></footer>
+</body></html>
