@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Review: Unit 1 | Math 55 Lab</title>
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+<script defer src="../assets/katex/katex.min.js"></script><script defer src="../assets/katex/auto-render.min.js"></script><script defer src="../assets/app.js"></script>
+</head><body class="review">
+<header class="top"><a class="brand" href="../index.html">Math 55 Lab</a>
+<span class="tag">independent course modeled on the Math 55 syllabus</span></header>
+<main>
+<div class="sheet"><div class="noprint crumbs"><a href="../lessons/a1.html">&larr; Back to the lesson</a> &middot; <button class="btn ghost" type="button" onclick="window.print()">Print</button></div>
+<h1 class="sheet-h">Review sheet &middot; Unit 1: Sets, Logic, and Proof Writing</h1>
+<h3>Definitions and results</h3><ul class="rv">
+<li><b>Definition (Sets and subsets).</b> <p>A <b>set</b> is determined by its elements. $A \subseteq B$ means every element of $A$ is an element of $B$. Two sets are <b>equal</b> exactly when $A \subseteq B$ and $B \subseteq A$ (this "double inclusion" is how set equalities are proved). The operations are $A \cup B$, $A \cap B$, $A \setminus B$, and the <b>Cartesian product</b> $A \times B = \{(a,b) : a \in A,\ b \in B\}$. The <b>power set</b> $\mathcal{P}(X)$ is the set of all subsets of $X$.</p></li>
+<li><b>Definition (Functions).</b> <p>A function $f : X \to Y$ assigns to each $x \in X$ exactly one $f(x) \in Y$. It is <b>injective</b> if $f(x_1) = f(x_2)$ implies $x_1 = x_2$; <b>surjective</b> if for every $y \in Y$ there is $x$ with $f(x) = y$; <b>bijective</b> if both. A bijection has an inverse $f^{-1} : Y \to X$ with $f^{-1} \circ f = \mathrm{id}_X$ and $f \circ f^{-1} = \mathrm{id}_Y$.</p></li>
+<li><b>Definition (Quantifiers and negation).</b> <p>"$\forall x,\ P(x)$" means $P(x)$ holds for every $x$; "$\exists x,\ P(x)$" means it holds for at least one. Negation swaps them: $\neg(\forall x\, P(x))$ is $\exists x\, \neg P(x)$, and $\neg(\exists x\, P(x))$ is $\forall x\, \neg P(x)$. To negate a long statement, move left to right, swapping each quantifier and negating the final condition. The implication $P \Rightarrow Q$ is false only when $P$ is true and $Q$ is false. Its <b>contrapositive</b> $\neg Q \Rightarrow \neg P$ is logically equivalent to it; its <b>converse</b> $Q \Rightarrow P$ is not.</p></li>
+<li><b>Theorem (De Morgan's laws).</b> <p>For subsets $A, B$ of $X$: $X \setminus (A \cup B) = (X \setminus A) \cap (X \setminus B)$ and $X \setminus (A \cap B) = (X \setminus A) \cup (X \setminus B)$.</p></li>
+<li><b>Theorem (Induction).</b> <p>Let $P(n)$ be a statement for each integer $n \ge n_0$. If $P(n_0)$ holds and $P(n) \Rightarrow P(n+1)$ for every $n \ge n_0$, then $P(n)$ holds for all $n \ge n_0$. <b>Strong induction:</b> if $P(n)$ follows from the assumption that $P(k)$ holds for all $n_0 \le k \lt n$, then $P(n)$ holds for all $n \ge n_0$. Both are equivalent to the <b>well-ordering principle</b>: every nonempty set of positive integers has a least element.</p></li>
+<li><b>Definition (Equivalence relations).</b> <p>A relation $\sim$ on $X$ is an <b>equivalence relation</b> if it is reflexive ($x \sim x$), symmetric ($x \sim y \Rightarrow y \sim x$), and transitive ($x \sim y,\ y \sim z \Rightarrow x \sim z$). The <b>equivalence class</b> of $x$ is $[x] = \{y \in X : y \sim x\}$.</p></li>
+<li><b>Theorem (Classes partition the set).</b> <p>If $\sim$ is an equivalence relation on $X$, then every element lies in some class, and any two classes are either equal or disjoint.</p></li>
+<li><b>Definition (Cardinality).</b> <p>Sets $X$ and $Y$ have the <b>same cardinality</b> if there is a bijection $X \to Y$. A set is <b>countable</b> if it is finite or has the cardinality of $\mathbb{N}$.</p></li>
+<li><b>Theorem (Cantor).</b> <p>For any set $X$, there is no surjection $X \to \mathcal{P}(X)$.</p></li>
+</ul>
+<h3>Key moves from the worked examples</h3><ul class="rv">
+<li>Set equality: prove $A \subseteq B$ and $B \subseteq A$ separately.</li>
+<li>Composition of injections: cancel the outer function first, then the inner one.</li>
+<li>Contradiction for $\sqrt 2$: lowest terms, then show both numerator and denominator are even.</li>
+<li>Strong induction for prime factorization: a composite $n = ab$ has both factors smaller than $n$.</li>
+<li>Cantor's diagonal set $D = \{x : x \notin f(x)\}$ cannot be in the image of $f$.</li>
+</ul><h3>Practice from the lesson</h3><ol class="rv">
+<li>Let $X$ be nonempty. Prove that $f : X \to Y$ is injective if and only if there is $g : Y \to X$ with $g \circ f = \mathrm{id}_X$.</li>
+<li>Negate the statement: "for every $\varepsilon &gt; 0$ there exists $N$ such that for all $n \ge N$, $|a_n - L| \lt \varepsilon$."</li>
+<li>On $\mathbb{Z}$, define $a \sim b$ if $3$ divides $a - b$. Prove this is an equivalence relation and list its classes.</li>
+</ol><h3>Self-check</h3><ul class="rv">
+<li>What is the negation of "$\forall x\ \exists y\ P(x,y)$"?</li>
+<li>Which statement is logically equivalent to "$P \Rightarrow Q$"?</li>
+<li>The function $f : \mathbb{R} \to \mathbb{R}$, $f(x) = x^2$, is</li>
+<li>If $g \circ f$ is injective, which must be true?</li>
+<li>For an equivalence relation on $X$, two equivalence classes $[x]$ and $[y]$ are</li>
+<li>In the proof that every $n \ge 2$ is a product of primes, why is strong induction needed?</li>
+<li>Cantor's theorem says that for every set $X$:</li>
+</ul></div>
+</main>
+<footer class="foot"><p>An independent, self-paced course modeled on the published Math 55 syllabus. Not affiliated with, endorsed by, or produced by Harvard University.</p></footer>
+</body></html>

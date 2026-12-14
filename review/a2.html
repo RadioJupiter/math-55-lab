@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Review: Unit 2 | Math 55 Lab</title>
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+<script defer src="../assets/katex/katex.min.js"></script><script defer src="../assets/katex/auto-render.min.js"></script><script defer src="../assets/app.js"></script>
+</head><body class="review">
+<header class="top"><a class="brand" href="../index.html">Math 55 Lab</a>
+<span class="tag">independent course modeled on the Math 55 syllabus</span></header>
+<main>
+<div class="sheet"><div class="noprint crumbs"><a href="../lessons/a2.html">&larr; Back to the lesson</a> &middot; <button class="btn ghost" type="button" onclick="window.print()">Print</button></div>
+<h1 class="sheet-h">Review sheet &middot; Unit 2: Groups, Rings, and Fields</h1>
+<h3>Definitions and results</h3><ul class="rv">
+<li><b>Definition (Group).</b> <p>A <b>group</b> is a set $G$ with an operation $G \times G \to G$, $(a,b) \mapsto ab$, that is associative, has an identity $e$ ($ea = ae = a$), and in which every $a$ has an inverse $a^{-1}$ ($aa^{-1} = a^{-1}a = e$). It is <b>abelian</b> if $ab = ba$ for all $a, b$. The <b>order</b> $|G|$ is the number of elements; the order of an element $a$ is the least $n \ge 1$ with $a^n = e$ (or $\infty$).</p>
+<p>Examples: $(\mathbb{Z}, +)$; $\mathbb{Z}/n$ under addition mod $n$; the symmetric group $S_n$ of bijections of $\{1, \dots, n\}$ under composition, of order $n!$; $GL_n(\mathbb{R})$, the invertible $n \times n$ real matrices under multiplication.</p></li>
+<li><b>Definition (Subgroup).</b> <p>A subset $H \subseteq G$ is a <b>subgroup</b> if it is a group under the same operation.</p></li>
+<li><b>Lemma (Subgroup test).</b> <p>A nonempty $H \subseteq G$ is a subgroup if and only if $a, b \in H$ implies $ab^{-1} \in H$.</p></li>
+<li><b>Definition (Homomorphism and kernel).</b> <p>A map $\varphi : G \to G'$ is a <b>homomorphism</b> if $\varphi(ab) = \varphi(a)\varphi(b)$. Then $\varphi(e) = e'$ and $\varphi(a^{-1}) = \varphi(a)^{-1}$. Its <b>kernel</b> is $\ker \varphi = \{a : \varphi(a) = e'\}$. A bijective homomorphism is an <b>isomorphism</b>, written $G \cong G'$.</p></li>
+<li><b>Definition (Cosets and normal subgroups).</b> <p>For a subgroup $H$, the <b>left coset</b> of $a$ is $aH = \{ah : h \in H\}$. The number of left cosets is the <b>index</b> $[G : H]$. $H$ is <b>normal</b> ($H \trianglelefteq G$) if $gHg^{-1} = H$ for all $g \in G$, equivalently $gH = Hg$ for all $g$.</p></li>
+<li><b>Theorem (Lagrange).</b> <p>If $G$ is finite and $H \le G$, then $|G| = [G : H]\,|H|$. In particular $|H|$ divides $|G|$.</p></li>
+<li><b>Corollary.</b> <p>In a finite group the order of every element divides $|G|$, and $a^{|G|} = e$. (Apply Lagrange to the cyclic subgroup $\langle a \rangle = \{a^k\}$, whose order is the order of $a$.) With $G = (\mathbb{Z}/p)^\times$, this gives <b>Fermat's little theorem</b>: $a^{p-1} \equiv 1 \pmod p$ when $p \nmid a$.</p></li>
+<li><b>Theorem (Kernels are normal; quotients).</b> <p>The kernel of a homomorphism is a normal subgroup. If $N \trianglelefteq G$, the cosets form a group $G/N$ under $(aN)(bN) = abN$.</p></li>
+<li><b>Theorem (First isomorphism theorem).</b> <p>If $\varphi : G \to G'$ is a homomorphism, then $G/\ker\varphi \cong \varphi(G)$ via $a\ker\varphi \mapsto \varphi(a)$.</p></li>
+<li><b>Definition (Rings and fields).</b> <p>A (commutative) <b>ring</b> $R$ has addition making it an abelian group and an associative, commutative multiplication with identity $1$ that distributes over addition. A <b>field</b> is a ring with $1 \ne 0$ in which every nonzero element has a multiplicative inverse. An <b>integral domain</b> is a ring with $1 \ne 0$ and no zero divisors ($ab = 0 \Rightarrow a = 0$ or $b = 0$). An <b>ideal</b> $I \subseteq R$ is an additive subgroup with $rI \subseteq I$ for all $r$; kernels of ring homomorphisms are ideals.</p></li>
+</ul>
+<h3>Key moves from the worked examples</h3><ul class="rv">
+<li>Subgroup test: nonempty and closed under $(a, b) \mapsto ab^{-1}$.</li>
+<li>Lagrange: cosets are equivalence classes, all the same size $|H|$.</li>
+<li>Quotient well defined: rewrite $anbm = ab(b^{-1}nb)m$ and use normality.</li>
+<li>First isomorphism theorem: $aK = bK \iff \varphi(a) = \varphi(b)$ gives well-defined and injective at once.</li>
+<li>$\mathbb{Z}/n$ field test: a factorization gives zero divisors; for a prime, Bezout gives inverses.</li>
+</ul><h3>Practice from the lesson</h3><ol class="rv">
+<li>List all subgroups of $\mathbb{Z}/12$.</li>
+<li>Show that $\det : GL_n(\mathbb{R}) \to \mathbb{R}^\times$ is a surjective homomorphism, identify its kernel, and conclude that $SL_n(\mathbb{R}) = \{A : \det A = 1\}$ is normal.</li>
+<li>Find the inverse of $7$ in $\mathbb{Z}/26$.</li>
+</ol><h3>Self-check</h3><ul class="rv">
+<li>By Lagrange's theorem, which could be the order of a subgroup of a group of order $20$?</li>
+<li>A nonempty subset $H$ of a group is a subgroup exactly when</li>
+<li>The kernel of a group homomorphism is always</li>
+<li>For which $n$ is $\mathbb{Z}/n$ a field?</li>
+<li>The inverse of $3$ in $\mathbb{Z}/7$ is</li>
+<li>If $\varphi : G \to G'$ is a surjective homomorphism with kernel $K$, the first isomorphism theorem gives</li>
+<li>Why is the product $(aN)(bN) = abN$ on $G/N$ well defined?</li>
+</ul></div>
+</main>
+<footer class="foot"><p>An independent, self-paced course modeled on the published Math 55 syllabus. Not affiliated with, endorsed by, or produced by Harvard University.</p></footer>
+</body></html>

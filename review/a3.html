@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Review: Unit 3 | Math 55 Lab</title>
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+<script defer src="../assets/katex/katex.min.js"></script><script defer src="../assets/katex/auto-render.min.js"></script><script defer src="../assets/app.js"></script>
+</head><body class="review">
+<header class="top"><a class="brand" href="../index.html">Math 55 Lab</a>
+<span class="tag">independent course modeled on the Math 55 syllabus</span></header>
+<main>
+<div class="sheet"><div class="noprint crumbs"><a href="../lessons/a3.html">&larr; Back to the lesson</a> &middot; <button class="btn ghost" type="button" onclick="window.print()">Print</button></div>
+<h1 class="sheet-h">Review sheet &middot; Unit 3: Vector Spaces and Linear Maps</h1>
+<h3>Definitions and results</h3><ul class="rv">
+<li><b>Definition (Vector space).</b> <p>Let $F$ be a field. A <b>vector space</b> over $F$ is an abelian group $(V, +)$ with a scalar multiplication $F \times V \to V$ satisfying $1v = v$, $(ab)v = a(bv)$, $a(u+v) = au + av$, and $(a+b)v = av + bv$. Examples: $F^n$; the polynomials $\mathcal{P}_m(F)$ of degree at most $m$; all functions $S \to F$. A <b>subspace</b> is a subset containing $0$ and closed under addition and scalar multiplication.</p></li>
+<li><b>Definition (Span, independence, basis, dimension).</b> <p>The <b>span</b> of a list $v_1, \dots, v_m$ is the set of all linear combinations $a_1v_1 + \cdots + a_mv_m$. The list is <b>linearly independent</b> if $a_1v_1 + \cdots + a_mv_m = 0$ forces every $a_i = 0$. A <b>basis</b> is a linearly independent spanning list. $V$ is <b>finite-dimensional</b> if some finite list spans it.</p></li>
+<li><b>Lemma (Linear dependence lemma).</b> <p>If $v_1, \dots, v_m$ is linearly dependent, there is $k$ with $v_k \in \operatorname{span}(v_1, \dots, v_{k-1})$, and removing $v_k$ does not change the span.</p></li>
+<li><b>Theorem (Independent lists are no longer than spanning lists).</b> <p>In a finite-dimensional space, if $u_1, \dots, u_m$ is linearly independent and $w_1, \dots, w_n$ spans $V$, then $m \le n$.</p></li>
+<li><b>Corollary (Dimension is well defined).</b> <p>Any two bases of a finite-dimensional $V$ have the same length, called $\dim V$. Every spanning list can be shrunk to a basis (remove dependent vectors using the lemma), and every independent list can be extended to a basis (add vectors from a spanning list that are not in the current span). If $\dim V = n$, any independent list of length $n$ and any spanning list of length $n$ is a basis.</p></li>
+<li><b>Definition (Linear maps).</b> <p>$T : V \to W$ is <b>linear</b> if $T(u + v) = Tu + Tv$ and $T(av) = aTv$. The set $\mathcal{L}(V, W)$ of linear maps is itself a vector space. The <b>null space</b> is $\operatorname{null} T = \{v : Tv = 0\}$ and the <b>range</b> is $\operatorname{range} T = \{Tv : v \in V\}$; both are subspaces. $T$ is injective if and only if $\operatorname{null} T = \{0\}$ (since $Tu = Tv \iff T(u - v) = 0$).</p></li>
+<li><b>Theorem (Rank-nullity).</b> <p>If $V$ is finite-dimensional and $T \in \mathcal{L}(V, W)$, then $\operatorname{range} T$ is finite-dimensional and $$\dim V = \dim \operatorname{null} T + \dim \operatorname{range} T.$$</p></li>
+<li><b>Corollary.</b> <p>(1) If $\dim V \gt \dim W$, no linear map $V \to W$ is injective. (2) If $\dim V \lt \dim W$, no linear map $V \to W$ is surjective. (3) For an operator $T \in \mathcal{L}(V)$ on a finite-dimensional space, injective $\iff$ surjective $\iff$ invertible.</p></li>
+<li><b>Definition (Matrices).</b> <p>Given bases $v_1, \dots, v_n$ of $V$ and $w_1, \dots, w_m$ of $W$, the <b>matrix</b> $\mathcal{M}(T)$ is the $m \times n$ array whose $k$-th column holds the coordinates of $Tv_k$: $Tv_k = \sum_j A_{jk} w_j$. Composition corresponds to matrix multiplication: $\mathcal{M}(ST) = \mathcal{M}(S)\mathcal{M}(T)$. Two finite-dimensional spaces over $F$ are isomorphic if and only if they have the same dimension.</p></li>
+</ul>
+<h3>Key moves from the worked examples</h3><ul class="rv">
+<li>Linear dependence lemma: take the last nonzero coefficient and solve for that vector.</li>
+<li>Exchange argument: add a $u$, remove a $w$, repeat $m$ times, so $m \le n$.</li>
+<li>Rank-nullity: extend a basis of the null space; the images of the new vectors form a basis of the range.</li>
+<li>Use dimension counts to get surjectivity or injectivity for free (as with $D$ on $\mathcal{P}_3$).</li>
+<li>Column $k$ of the matrix holds the coordinates of $T$ applied to the $k$-th basis vector.</li>
+</ul><h3>Practice from the lesson</h3><ol class="rv">
+<li>Show that $U = \{(x,y,z) \in \mathbb{R}^3 : x + 2y - z = 0\}$ is a subspace, and find a basis and its dimension.</li>
+<li>Are $(1,2,3), (4,5,6), (7,8,9)$ linearly independent in $\mathbb{R}^3$?</li>
+<li>A linear map $T : \mathbb{R}^5 \to \mathbb{R}^3$ is surjective. What is $\dim \operatorname{null} T$? Can $T$ be injective?</li>
+</ol><h3>Self-check</h3><ul class="rv">
+<li>In $\mathbb{R}^3$, a list of $4$ vectors is</li>
+<li>If $T : V \to W$ is linear, then $T$ is injective if and only if</li>
+<li>$T : \mathbb{R}^7 \to \mathbb{R}^4$ has a $5$-dimensional null space. Then $\dim \operatorname{range} T$ is</li>
+<li>For an operator $T$ on a finite-dimensional space, which is true?</li>
+<li>The matrix of differentiation $\mathcal{P}_3(\mathbb{R}) \to \mathcal{P}_2(\mathbb{R})$ in the standard bases has size</li>
+<li>In the proof of rank-nullity, the basis of the range is</li>
+<li>The vectors $(1,0,1), (0,1,2)$ form a basis of the plane $x + 2y - z = 0$. Its dimension is</li>
+</ul></div>
+</main>
+<footer class="foot"><p>An independent, self-paced course modeled on the published Math 55 syllabus. Not affiliated with, endorsed by, or produced by Harvard University.</p></footer>
+</body></html>
