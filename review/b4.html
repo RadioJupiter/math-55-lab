@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Review: Unit 11 | Math 55 Lab</title>
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+<script defer src="../assets/katex/katex.min.js"></script><script defer src="../assets/katex/auto-render.min.js"></script><script defer src="../assets/app.js"></script>
+</head><body class="review">
+<header class="top"><a class="brand" href="../index.html">Math 55 Lab</a>
+<span class="tag">independent course modeled on the Math 55 syllabus</span></header>
+<main>
+<div class="sheet"><div class="noprint crumbs"><a href="../lessons/b4.html">&larr; Back to the lesson</a> &middot; <button class="btn ghost" type="button" onclick="window.print()">Print</button></div>
+<h1 class="sheet-h">Review sheet &middot; Unit 11: Continuity, Differentiation, and Riemann Integration</h1>
+<h3>Definitions and results</h3><ul class="rv">
+<li><b>Definition (Uniform continuity).</b> <p>$f : X \to Y$ is <b>uniformly continuous</b> if for every $\varepsilon \gt 0$ there is one $\delta \gt 0$ that works at every point: $d(x, y) \lt \delta \Rightarrow d(f(x), f(y)) \lt \varepsilon$. Continuity lets $\delta$ depend on the point; uniform continuity does not.</p></li>
+<li><b>Theorem (Continuous on compact implies uniformly continuous).</b> <p>If $X$ is a compact metric space and $f : X \to Y$ is continuous, then $f$ is uniformly continuous.</p></li>
+<li><b>Definition (Derivative).</b> <p>$f : (a, b) \to \mathbb{R}$ is <b>differentiable</b> at $x$ if $f'(x) = \lim_{t \to x}\frac{f(t) - f(x)}{t - x}$ exists. Differentiable implies continuous. The usual rules hold, including the chain rule $(g \circ f)'(x) = g'(f(x))f'(x)$.</p></li>
+<li><b>Lemma (Interior extrema).</b> <p>If $f$ has a local maximum or minimum at an interior point $x$ and $f'(x)$ exists, then $f'(x) = 0$. (At a local max, the difference quotient is $\ge 0$ from the left and $\le 0$ from the right.)</p></li>
+<li><b>Theorem (Mean value theorem).</b> <p>If $f$ is continuous on $[a, b]$ and differentiable on $(a, b)$, then $f(b) - f(a) = f'(c)(b - a)$ for some $c \in (a, b)$.</p></li>
+<li><b>Theorem (Taylor).</b> <p>If $f^{(n)}$ exists on $(a, b)$ and $f^{(n-1)}$ is continuous on $[a,b]$, then for $\alpha, \beta \in [a, b]$ there is $c$ between them with $$f(\beta) = \sum_{k = 0}^{n - 1}\frac{f^{(k)}(\alpha)}{k!}(\beta - \alpha)^k + \frac{f^{(n)}(c)}{n!}(\beta - \alpha)^n.$$ (The case $n = 1$ is the mean value theorem.)</p></li>
+<li><b>Definition (Riemann integral).</b> <p>Let $f$ be bounded on $[a, b]$. A <b>partition</b> is $P : a = x_0 \lt x_1 \lt \cdots \lt x_n = b$. With $M_i = \sup_{[x_{i-1}, x_i]} f$ and $m_i = \inf_{[x_{i-1}, x_i]} f$, the upper and lower sums are $U(P, f) = \sum M_i \Delta x_i$ and $L(P, f) = \sum m_i \Delta x_i$. Refining a partition lowers $U$ and raises $L$, so every lower sum is at most every upper sum. $f$ is <b>integrable</b> if $\sup_P L(P,f) = \inf_P U(P,f)$; the common value is $\int_a^b f$.</p></li>
+<li><b>Theorem (Riemann's criterion).</b> <p>$f$ is integrable if and only if for every $\varepsilon \gt 0$ there is a partition $P$ with $U(P, f) - L(P, f) \lt \varepsilon$.</p></li>
+<li><b>Theorem (Continuous functions are integrable).</b> <p>Every continuous $f : [a, b] \to \mathbb{R}$ is Riemann integrable.</p></li>
+<li><b>Theorem (Fundamental theorem of calculus).</b> <p>(1) If $f$ is integrable on $[a, b]$ and $F(x) = \int_a^x f$, then $F$ is continuous, and $F'(x) = f(x)$ at every point where $f$ is continuous. (2) If $F$ is differentiable on $[a, b]$ and $F'$ is integrable, then $\int_a^b F' = F(b) - F(a)$.</p></li>
+</ul>
+<h3>Key moves from the worked examples</h3><ul class="rv">
+<li>Compact implies uniformly continuous: cover by half-radius balls, take a finite subcover, use the smallest radius.</li>
+<li>MVT: subtract the secant line to get $h(a) = h(b) = 0$, then use an interior extremum.</li>
+<li>Bounded derivative gives a Lipschitz bound: $|f(x) - f(y)| \le M|x - y|$.</li>
+<li>Continuous implies integrable: pick a mesh below the uniform-continuity $\delta$, so $U - L \le \varepsilon$.</li>
+<li>FTC (2): the MVT on each piece makes $F(b) - F(a)$ a Riemann sum for $F'$.</li>
+</ul><h3>Practice from the lesson</h3><ol class="rv">
+<li>Show $f(x) = x^2$ is uniformly continuous on $[0, 1]$ but not on $\mathbb{R}$.</li>
+<li>For $f(x) = x$ on $[0, 1]$ and the partition into $n$ equal pieces, compute $U - L$ and conclude $f$ is integrable.</li>
+<li>Prove: if $f'(x) = 0$ for all $x$ in an interval $I$, then $f$ is constant on $I$.</li>
+</ol><h3>Self-check</h3><ul class="rv">
+<li>A continuous function on a compact metric space is</li>
+<li>In the proof of the MVT, the auxiliary function $h$ is</li>
+<li>$|\sin x - \sin y| \le |x - y|$ follows from</li>
+<li>$f$ is Riemann integrable iff for every $\varepsilon$ there is a partition with</li>
+<li>For $f(x) = x$ on $[0,1]$ with $n$ equal pieces, $U - L$ equals</li>
+<li>The function equal to $1$ on rationals and $0$ on irrationals is</li>
+<li>FTC part (2) is proved by</li>
+</ul></div>
+</main>
+<footer class="foot"><p>An independent, self-paced course modeled on the published Math 55 syllabus. Not affiliated with, endorsed by, or produced by Harvard University.</p></footer>
+</body></html>
