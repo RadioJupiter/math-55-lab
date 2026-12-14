@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Review: Unit 8 | Math 55 Lab</title>
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+<script defer src="../assets/katex/katex.min.js"></script><script defer src="../assets/katex/auto-render.min.js"></script><script defer src="../assets/app.js"></script>
+</head><body class="review">
+<header class="top"><a class="brand" href="../index.html">Math 55 Lab</a>
+<span class="tag">independent course modeled on the Math 55 syllabus</span></header>
+<main>
+<div class="sheet"><div class="noprint crumbs"><a href="../lessons/b1.html">&larr; Back to the lesson</a> &middot; <button class="btn ghost" type="button" onclick="window.print()">Print</button></div>
+<h1 class="sheet-h">Review sheet &middot; Unit 8: The Real Numbers and Metric Spaces</h1>
+<h3>Definitions and results</h3><ul class="rv">
+<li><b>Definition (Bounds and suprema).</b> <p>Let $E \subseteq \mathbb{R}$. A number $\beta$ is an <b>upper bound</b> of $E$ if $x \le \beta$ for all $x \in E$. The <b>supremum</b> $\sup E$ is the least upper bound: an upper bound $\beta$ such that no $\gamma \lt \beta$ is an upper bound. Equivalently: $\beta$ is an upper bound and for every $\varepsilon \gt 0$ there is $x \in E$ with $x \gt \beta - \varepsilon$. Infimum is defined symmetrically.</p></li>
+<li><b>Theorem (Least-upper-bound property).</b> <p>$\mathbb{R}$ is an ordered field in which every nonempty subset that is bounded above has a supremum. ($\mathbb{Q}$ fails this: $\{x \in \mathbb{Q} : x^2 \lt 2\}$ has no rational supremum.) We take this as the defining axiom of $\mathbb{R}$; it can be constructed from $\mathbb{Q}$ by Dedekind cuts or Cauchy sequences.</p></li>
+<li><b>Theorem (Archimedean property).</b> <p>For every $x \in \mathbb{R}$ there is $n \in \mathbb{N}$ with $n \gt x$. Equivalently, for every $\varepsilon \gt 0$ there is $n$ with $1/n \lt \varepsilon$.</p></li>
+<li><b>Corollary (Density of the rationals).</b> <p>Between any two reals $x \lt y$ there is a rational. (Choose $n$ with $1/n \lt y - x$, and let $m$ be the least integer with $m \gt nx$; then $x \lt m/n \le x + 1/n \lt y$.)</p></li>
+<li><b>Definition (Metric space).</b> <p>A <b>metric</b> on a set $X$ is a function $d : X \times X \to [0, \infty)$ with $d(x, y) = 0 \iff x = y$, $d(x, y) = d(y, x)$, and the triangle inequality $d(x, z) \le d(x, y) + d(y, z)$. Examples: $\mathbb{R}^k$ with $d(x, y) = |x - y|$; any set with the discrete metric ($d = 1$ for distinct points); continuous functions on $[0,1]$ with $d(f, g) = \sup|f - g|$.</p></li>
+<li><b>Definition (Open and closed sets).</b> <p>The <b>open ball</b> is $B_r(p) = \{x : d(x, p) \lt r\}$. A set $E$ is <b>open</b> if every point of $E$ is the center of some ball inside $E$. A point $p$ is a <b>limit point</b> of $E$ if every ball around $p$ contains a point of $E$ other than $p$. $E$ is <b>closed</b> if it contains all its limit points. The <b>closure</b> $\overline E$ is $E$ together with its limit points.</p></li>
+<li><b>Theorem (Basic facts).</b> <p>(1) Every open ball is open. (2) $E$ is closed if and only if $X \setminus E$ is open. (3) Any union of open sets is open, and a finite intersection of open sets is open. Dually, any intersection of closed sets is closed and a finite union of closed sets is closed.</p></li>
+<li><b>Definition (Convergence and completeness).</b> <p>A sequence $(p_n)$ in $X$ <b>converges</b> to $p$ if for every $\varepsilon \gt 0$ there is $N$ with $d(p_n, p) \lt \varepsilon$ for all $n \ge N$. Limits are unique (by the triangle inequality). It is <b>Cauchy</b> if for every $\varepsilon \gt 0$ there is $N$ with $d(p_m, p_n) \lt \varepsilon$ for all $m, n \ge N$. Every convergent sequence is Cauchy. $X$ is <b>complete</b> if every Cauchy sequence converges. $\mathbb{R}$ and $\mathbb{R}^k$ are complete; $\mathbb{Q}$ is not (decimal approximations of $\sqrt 2$ are Cauchy with no rational limit).</p></li>
+</ul>
+<h3>Key moves from the worked examples</h3><ul class="rv">
+<li>To show $\beta = \sup E$: it is an upper bound, and for every $\varepsilon$ some element exceeds $\beta - \varepsilon$.</li>
+<li>Archimedean property: if $\mathbb{N}$ were bounded, $\sup\mathbb{N} - 1$ would be exceeded by some $n$, and $n + 1$ beats the supremum.</li>
+<li>Balls are open: shrink the radius to $r - d(x, p)$ and apply the triangle inequality.</li>
+<li>Closed means the complement is open: a non-member that isn't a limit point has a ball missing $E$.</li>
+</ul><h3>Practice from the lesson</h3><ol class="rv">
+<li>Find $\sup E$ and $\inf E$ for $E = \{(-1)^n + \tfrac1n : n \ge 1\}$.</li>
+<li>In a set with the discrete metric, show every subset is both open and closed.</li>
+<li>Show that $\mathbb{Z}$ is a closed subset of $\mathbb{R}$.</li>
+</ol><h3>Self-check</h3><ul class="rv">
+<li>$\sup\{1 - \tfrac1n : n \ge 1\}$ equals</li>
+<li>Which property distinguishes $\mathbb{R}$ from $\mathbb{Q}$?</li>
+<li>A set $E$ in a metric space is closed if and only if</li>
+<li>If $x \in B_r(p)$, which ball around $x$ is guaranteed to lie inside $B_r(p)$?</li>
+<li>In the discrete metric, the set $\{x\}$ is</li>
+<li>The space $\mathbb{Q}$ with $d(x,y) = |x - y|$ is</li>
+<li>The Archimedean property is proved by</li>
+</ul></div>
+</main>
+<footer class="foot"><p>An independent, self-paced course modeled on the published Math 55 syllabus. Not affiliated with, endorsed by, or produced by Harvard University.</p></footer>
+</body></html>
